@@ -15,17 +15,17 @@
  */
 class Solution {
 
-    public void postorder(TreeNode node, List<Integer> arr){
+    // public void postorder(TreeNode node, List<Integer> arr){
 
-        if(node==null){
-            return;
-        }
+    //     if(node==null){
+    //         return;
+    //     }
 
-        postorder(node.left,arr);
-        postorder(node.right,arr);
-        arr.add(node.val);
+    //     postorder(node.left,arr);
+    //     postorder(node.right,arr);
+    //     arr.add(node.val);
 
-    }
+    // }
     public List<Integer> postorderTraversal(TreeNode root) {
 
         // 1st approach - using 2 stacks
@@ -63,8 +63,52 @@ class Solution {
 
 
         // 2nd Using recursion:
+//         List<Integer> arr = new ArrayList<>();
+//         postorder(root,arr);
+//         return arr;
+
+
+        // 3rd approach -> Using 1 stack:
+
         List<Integer> arr = new ArrayList<>();
-        postorder(root,arr);
+        if(root==null){
+            return arr;
+        }
+
+        Deque<TreeNode> st = new ArrayDeque<>();
+
+        TreeNode curr = root;
+
+        while(curr!=null || !st.isEmpty()){
+
+            if(curr!=null){
+                st.push(curr);
+                curr = curr.left;
+            }
+
+            else{
+
+                TreeNode temp = st.peek().right;
+
+                if(temp!=null){
+                    curr = temp;
+                }
+                else{
+                    
+                    temp = st.pop();
+                    arr.add(temp.val);
+                    while(!st.isEmpty() && temp == st.peek().right){
+                        temp= st.pop();
+                        arr.add(temp.val);
+                    }
+                }
+
+
+            }
+
+        }
         return arr;
+
+
     }
 }
