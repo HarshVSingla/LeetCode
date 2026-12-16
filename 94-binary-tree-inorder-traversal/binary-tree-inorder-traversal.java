@@ -18,27 +18,50 @@ class Solution {
 
         // 1st iterative approach:
 
+        // List<Integer> arr = new ArrayList<>();
+        // Deque<TreeNode> st = new ArrayDeque<>();
+        // if(root==null){
+        //     return arr;
+        // }
+
+        // TreeNode curr = root;
+
+        // while(curr!=null || !st.isEmpty()){
+
+        //     while(curr!=null){
+        //         st.push(curr);
+        //         curr = curr.left;
+        //     }
+
+        //     curr = st.pop();
+        //     arr.add(curr.val);
+        //     curr= curr.right;
+        // }
+
+        // return arr;
+
+
+        // 2nd recurrsion approach:
+
         List<Integer> arr = new ArrayList<>();
-        Deque<TreeNode> st = new ArrayDeque<>();
         if(root==null){
             return arr;
         }
 
-        TreeNode curr = root;
+        inorder(root,arr);
+        return arr;
 
-        while(curr!=null || !st.isEmpty()){
+    }
 
-            while(curr!=null){
-                st.push(curr);
-                curr = curr.left;
-            }
+    public void inorder(TreeNode node, List<Integer> arr){
 
-            curr = st.pop();
-            arr.add(curr.val);
-            curr= curr.right;
+        if(node==null){
+            return;
         }
 
-        return arr;
+        inorder(node.left,arr);
+        arr.add(node.val);
+        inorder(node.right,arr);
 
     }
 }
