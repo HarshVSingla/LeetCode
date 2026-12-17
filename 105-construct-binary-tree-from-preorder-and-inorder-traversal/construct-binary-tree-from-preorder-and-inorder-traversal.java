@@ -16,6 +16,7 @@
 class Solution {
 
     static int preInd;
+    HashMap<Integer,Integer> map = new HashMap<>();
 
     public TreeNode helper(int[] preorder, int[] inorder, int start, int end){
 
@@ -25,10 +26,8 @@ class Solution {
 
         TreeNode root = new TreeNode(preorder[preInd++]);
 
-        int mid = start;
-        while(inorder[mid]!=root.val){
-            mid++;
-        }
+        int mid = map.get(root.val);
+        
 
         root.left = helper(preorder,inorder,start,mid-1);
         root.right= helper(preorder,inorder,mid+1,end);
@@ -43,6 +42,10 @@ class Solution {
         }
 
         preInd =0;
+
+        for(int i=0;i<inorder.length;i++){
+            map.put(inorder[i],i);
+        }
         return helper(preorder,inorder,0,inorder.length-1);
         
     }
